@@ -201,10 +201,12 @@ jobs:
     steps:
       - name: Select Xcode version
         run: |
-          if [ -d "/Applications/Xcode_27.0.app/Contents/Developer" ]; then
-            sudo xcode-select --switch /Applications/Xcode_27.0.app/Contents/Developer
-          else
-            sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+          CURRENT_DIR="$(xcode-select -p 2>/dev/null || true)"
+          echo "Current developer dir: $CURRENT_DIR"
+          if [ -d "/Applications/Xcode_27.0.app/Contents/Developer" ] && [ "$CURRENT_DIR" != "/Applications/Xcode_27.0.app/Contents/Developer" ]; then
+            sudo -n xcode-select --switch /Applications/Xcode_27.0.app/Contents/Developer
+          elif [ -d "/Applications/Xcode.app/Contents/Developer" ] && [ "$CURRENT_DIR" != "/Applications/Xcode.app/Contents/Developer" ]; then
+            sudo -n xcode-select --switch /Applications/Xcode.app/Contents/Developer
           fi
 
       - name: Checkout Repo for building
