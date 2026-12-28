@@ -116,7 +116,16 @@ jobs:
 
       - name: Install dependencies
         run: bundle install
-
+      - name: Diagnose Xcode and match_nuke options
+        run: |
+          echo "=== Runner ==="
+          whoami
+          echo "DEVELOPER_DIR=${DEVELOPER_DIR:-<unset>}"
+          xcode-select -p || echo "xcode-select failed"
+          xcodebuild -version || echo "xcodebuild failed"
+          xcrun --find xcodebuild || echo "xcrun failed"
+          echo "=== match_nuke options ==="
+          bundle exec fastlane action match_nuke
       - name: Run Fastlane nuke_certs
         run: |
           set -e # Set error immediately after this step if error occurs
