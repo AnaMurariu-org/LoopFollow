@@ -200,7 +200,12 @@ jobs:
         (vars.SCHEDULED_SYNC != 'false' && needs.check_status.outputs.NEW_COMMITS == 'true' )
     steps:
       - name: Select Xcode version
-        run: "sudo xcode-select --switch /Applications/Xcode_27.0.app/Contents/Developer"
+        run: |
+          if [ -d "/Applications/Xcode_27.0.app/Contents/Developer" ]; then
+            sudo xcode-select --switch /Applications/Xcode_27.0.app/Contents/Developer
+          else
+            sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+          fi
 
       - name: Checkout Repo for building
         uses: actions/checkout@v5
