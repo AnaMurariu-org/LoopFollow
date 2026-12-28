@@ -131,8 +131,15 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
           MATCH_GIT_URL: https://github.com/AnaMurariu-org/Match-Secrets.git
         run: |
-          set -e # Set error immediately after this step if error occurs
-          git config --global url."https://x-access-token:${GH_PAT}@github.com/".insteadOf "https://github.com"
+          set -e
+          ASKPASS_SCRIPT=$(mktemp)
+          printf '#!/bin/sh\necho "x-access-token"\n' > "$ASKPASS_SCRIPT"
+          chmod +x "$ASKPASS_SCRIPT"
+          export GIT_ASKPASS="$ASKPASS_SCRIPT"
+          export GCM_INTERACTIVE=never
+          git -c credential.helper= ls-remote "$MATCH_GIT_URL" >/dev/null
+          # Pentru git push/clone din match_nuke, mai curat e să setezi un helper local pe durata pasului:
+          trap 'rm -f "$ASKPASS_SCRIPT"' EXIT
           bundle exec fastlane nuke_certs
 
       - name: Recreate Distribution certificate after nuking
