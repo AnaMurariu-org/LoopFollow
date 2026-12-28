@@ -130,9 +130,9 @@ jobs:
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
           MATCH_GIT_URL: https://github.com/AnaMurariu-org/Match-Secrets.git
-          MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.GH_PAT }}
         run: |
           set -e # Set error immediately after this step if error occurs
+          git config --global url."https://x-access-token:${GH_PAT}@github.com/".insteadOf "https://github.com"
           bundle exec fastlane nuke_certs
 
       - name: Recreate Distribution certificate after nuking
