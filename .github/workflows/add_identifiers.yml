@@ -34,6 +34,7 @@ jobs:
 
       # Sync the GitHub runner clock with the Windows time server (workaround as suggested in https://github.com/actions/runner/issues/2996)
       - name: Sync clock
+        if: runner.environment != 'self-hosted'
         run: sudo sntp -sS time.windows.com
         
       # Create or update identifiers for app
