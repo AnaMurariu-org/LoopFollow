@@ -354,9 +354,9 @@ platform :ios do
     
     match_nuke(
       type: "appstore",
-      team_id: "#{TEAMID}",
+      team_id: ENV["TEAMID"] || "N5ZK8B5P2F",
+      git_url: ENV["MATCH_GIT_URL"],
       skip_confirmation: true,
-      git_basic_authorization: Base64.strict_encode64("#{GITHUB_REPOSITORY_OWNER}:#{GH_PAT}")
     )
   end
   
