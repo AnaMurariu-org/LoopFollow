@@ -127,6 +127,10 @@ jobs:
           echo "=== match_nuke options ==="
           bundle exec fastlane action match_nuke
       - name: Run Fastlane nuke_certs
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          MATCH_GIT_URL: https://github.com/AnaMurariu-org/Match-Secrets.git
+          MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.GH_PAT }}
         run: |
           set -e # Set error immediately after this step if error occurs
           bundle exec fastlane nuke_certs
